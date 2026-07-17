@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Challenge</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+.box{
+    width:340px;
+    background:rgba(255,255,255,.12);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    backdrop-filter:blur(8px);
+}
+button{
+    margin-top:15px;
+    padding:12px 30px;
+    border:none;
+    border-radius:8px;
+    background:#00d26a;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2 id="title">🎯 Fun Challenge</h2>
+<p id="text">3 steps complete karo!</p>
+<button onclick="nextStep()">Start</button>
+</div>
+
+<script>
+let step=0;
+
+function nextStep(){
+
+step++;
+
+if(step==1){
+document.getElementById("title").innerText="✅ Step 1";
+document.getElementById("text").innerText="Nice! Pehla step complete.";
+}
+
+else if(step==2){
+document.getElementById("title").innerText="✅ Step 2";
+document.getElementById("text").innerText="Bas ek step aur!";
+}
+
+else if(step==3){
+document.getElementById("title").innerText="⏳ Final Step";
+document.getElementById("text").innerText="Result tayyar ho raha hai...";
+document.querySelector("button").style.display="none";
+
+setTimeout(()=>{
+document.querySelector(".box").innerHTML=`
+<h1>😂🤣</h1>
+<h2>Mahli Tu Bel Ban Gai! 🌿😂</h2>
+<p>Bas mazaak tha! 😜❤️</p>
+<br>
+<button onclick="location.reload()">Fir Se 😂</button>
+`;
+},2500);
+
+}
+
+}
+</script>
+
+</body>
+</html>
